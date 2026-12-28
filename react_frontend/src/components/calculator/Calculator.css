@@ -1,0 +1,54 @@
+.calculator-profit {
+  display: block;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.calculator-profit,
+.calculator dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator-input {
+  flex: 0 0 140px;
+  width: 140px;
+}
+
+.calculator-chart {
+  display: block;
+  width: 100%;
+}
+
+.calculator-chart text {
+  font-size: 13px;
+  fill: var(--bs-secondary-color);
+}
+
+.calculator-chart-area {
+  fill: var(--bs-success-bg-subtle);
+}
+
+.calculator-chart-grid {
+  stroke: var(--bs-border-color);
+}
+
+.calculator-chart-line {
+  fill: none;
+  stroke: var(--bs-success);
+  stroke-width: 3;
+}
+
+.calculator-chart-dot {
+  fill: #d9480f;
+  stroke: var(--bs-body-bg);
+  stroke-width: 2;
+}
+
+.calculator-chart .calculator-chart-marker {
+  fill: var(--bs-body-color);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bs-success-bg-subtle);
+  stroke-width: 4px;
+}
