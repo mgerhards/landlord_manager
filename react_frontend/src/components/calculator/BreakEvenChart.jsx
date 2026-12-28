@@ -55,7 +55,7 @@ const BreakEvenChart = ({ values }) => {
         </g>
       ))}
       {priceTicks.map((price, i) => (
-        <text key={i} x={x(price)} y={bottom + 20} textAnchor={i === 4 ? 'end' : 'middle'}>
+        <text key={price} x={x(price)} y={bottom + 20} textAnchor={i === 4 ? 'end' : 'middle'}>
           {Math.round(price / 1000).toLocaleString('de-DE')}
         </text>
       ))}

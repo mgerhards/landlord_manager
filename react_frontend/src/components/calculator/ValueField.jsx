@@ -9,7 +9,7 @@ const ValueField = ({ field, value, onChange }) => {
 
   const parse = (text) => {
     if (field.currency) return parseCurrencyInput(text);
-    return text === '' ? NaN : Number(text);
+    return text === '' ? Number.NaN : Number(text);
   };
 
   const handleTyping = (event) => {

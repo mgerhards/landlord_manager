@@ -24,7 +24,7 @@ const App = () => {
   
   useEffect(() => {
     // Initialize AdminLTE components if necessary
-    import('admin-lte');
+    import('admin-lte').catch((error) => console.error('Failed to load AdminLTE:', error));
   }, []);
 
   const [token, setToken] = useState(localStorage.getItem('token'));
@@ -54,7 +54,7 @@ const App = () => {
       setIsCheckingAuth(false);
     };
 
-    checkAuthentication();
+    checkAuthentication().catch((error) => console.error('Auth check failed:', error));
   }, []);
 
   const loadRealEstateObject = useCallback(async (id) => {

@@ -18,5 +18,5 @@ export const formatCurrencyInput = (value) =>
 /** Parses German number input such as "1.100.000,50 €". Returns NaN if there is no number. */
 export const parseCurrencyInput = (text) => {
   const cleaned = text.replace(/[^\d,]/g, '').replace(',', '.');
-  return cleaned ? Number(cleaned) : NaN;
+  return cleaned ? Number(cleaned) : Number.NaN;
 };
