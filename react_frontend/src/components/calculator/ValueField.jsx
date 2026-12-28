@@ -32,20 +32,18 @@ const ValueField = ({ field, value, onChange }) => {
     : { type: 'number', min: field.min, max: field.max, step: 'any' };
 
   return (
-    <div className="mb-2">
-      <div className="d-flex justify-content-between align-items-center gap-2">
-        <label htmlFor={`calculator-${field.id}`} className="form-label mb-0">{field.label}</label>
-        <input
-          {...inputProps}
-          id={`calculator-${field.id}`}
-          className="form-control text-end calculator-input"
-          inputMode="decimal"
-          value={draft ?? formatted}
-          onChange={handleTyping}
-          onBlur={commit}
-          onKeyDown={(event) => event.key === 'Enter' && commit()}
-        />
-      </div>
+    <div className="calculator-field">
+      <label htmlFor={`calculator-${field.id}`}>{field.label}</label>
+      <input
+        {...inputProps}
+        id={`calculator-${field.id}`}
+        className="form-control form-control-sm text-end"
+        inputMode="decimal"
+        value={draft ?? formatted}
+        onChange={handleTyping}
+        onBlur={commit}
+        onKeyDown={(event) => event.key === 'Enter' && commit()}
+      />
       <input
         type="range"
         className="form-range"

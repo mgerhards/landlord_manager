@@ -46,72 +46,69 @@ const Calculator = () => {
   ];
 
   return (
-    <div className="container calculator py-3">
-      <h2>Immobilien Grenzrechner</h2>
+    <div className="container-fluid calculator">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h2 className="fs-3 mb-0">Immobilien Grenzrechner</h2>
+        <p className={`alert ${reached ? 'alert-success' : 'alert-warning'} calculator-verdict`} aria-live="polite" aria-atomic="true">
+          {reached
+            ? `Wunschrendite erreicht. Die Miete liegt ${formatEuro(rentDifference)} über der Grenze.`
+            : `Wunschrendite verfehlt. Es fehlen ${formatEuro(-rentDifference)} Miete im Monat.`}
+        </p>
+      </div>
 
-      <div className="card mb-3">
-        <div className="card-body">
-          <p className="mb-0 text-muted">
-            {result.profit < 0 ? 'Verlust' : 'Gewinn'} nach {values.years.toLocaleString('de-DE')} Jahren, vor Steuern
-          </p>
-          <output className="calculator-profit">{formatSignedEuro(roundToThousand(result.profit))}</output>
-          <p className={`alert ${reached ? 'alert-success' : 'alert-warning'} py-2 my-3`} aria-live="polite" aria-atomic="true">
-            {reached
-              ? `Wunschrendite erreicht. Die Miete liegt ${formatEuro(rentDifference)} über der Grenze.`
-              : `Wunschrendite verfehlt. Es fehlen ${formatEuro(-rentDifference)} Miete im Monat.`}
-          </p>
-          <div className="row g-3">
-            {facts.map(([label, value]) => (
-              <div key={label} className="col-6 col-xl-3">
-                <div className="text-muted">{label}</div>
-                <div className="fs-4 fw-semibold">{value}</div>
-              </div>
-            ))}
+      <div className="card">
+        <div className="card-body calculator-summary">
+          <div className="calculator-summary-profit">
+            <div className="text-muted small">
+              {result.profit < 0 ? 'Verlust' : 'Gewinn'} nach {values.years.toLocaleString('de-DE')} Jahren, vor Steuern
+            </div>
+            <output className="calculator-profit">{formatSignedEuro(roundToThousand(result.profit))}</output>
           </div>
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <div className="text-muted small">{label}</div>
+              <div className="fs-5 fw-semibold">{value}</div>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="row g-3">
-        <div className="col-lg-7">
-          <div className="card">
-            <div className="card-body">
-              <h3 className="fs-5">Welche Miete trägt welchen Kaufpreis?</h3>
-              <BreakEvenChart values={values} />
-              <dl className="mt-3 mb-0">
-                {breakdown.map(([label, value]) => (
-                  <div key={label} className="d-flex justify-content-between border-top py-2">
-                    <dt className="fw-normal">{label}</dt>
-                    <dd className="mb-0 fw-semibold">{formatSignedEuro(roundToThousand(value))}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+      <div className="calculator-columns">
+        <div className="card">
+          <div className="card-body d-flex flex-column">
+            <h3 className="fs-6 fw-semibold">Welche Miete trägt welchen Kaufpreis?</h3>
+            <BreakEvenChart values={values} />
+            <dl className="calculator-breakdown">
+              {breakdown.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{formatSignedEuro(roundToThousand(value))}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="calculator-note text-muted">
+              Die Grenzlinie zeigt die Kaltmiete, bei der dein eingesetztes Geld genau die Wunschrendite bringt.
+              Das Eigenkapital bezahlt zuerst die Nebenkosten. Nicht enthalten sind Steuern, Mietsteigerungen und
+              Verkaufskosten. Der Sollzins passt sich nicht von selbst an, wenn du das Eigenkapital änderst.
+              Beispielrechnung, keine Finanzberatung.
+            </p>
           </div>
         </div>
-        <div className="col-lg-5">
-          <div className="card">
-            <div className="card-body">
-              <h3 className="fs-5">Annahmen</h3>
-              {FIELDS.map((field) => (
-                <ValueField key={field.id} field={field} value={values[field.id]} onChange={handleChange} />
-              ))}
-              <button type="button" className="btn btn-outline-secondary mt-2" onClick={() => setValues(DEFAULTS)}>
+        <div className="card">
+          <div className="card-body d-flex flex-column">
+            <div className="d-flex justify-content-between align-items-center mb-2">
+              <h3 className="fs-6 fw-semibold mb-0">Annahmen</h3>
+              <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => setValues(DEFAULTS)}>
                 Zurücksetzen
               </button>
             </div>
+            <div className="calculator-fields">
+              {FIELDS.map((field) => (
+                <ValueField key={field.id} field={field} value={values[field.id]} onChange={handleChange} />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className="text-muted small mt-3">
-        <p className="mb-1">
-          Die Grenzlinie zeigt die Kaltmiete, bei der dein eingesetztes Geld genau die Wunschrendite bringt.
-          Das Eigenkapital bezahlt zuerst die Nebenkosten.
-        </p>
-        <p>
-          Nicht enthalten sind Steuern, Mietsteigerungen und Verkaufskosten. Der Sollzins passt sich nicht von
-          selbst an, wenn du das Eigenkapital änderst. Beispielrechnung, keine Finanzberatung.
-        </p>
       </div>
     </div>
   );

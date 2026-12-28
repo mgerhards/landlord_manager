@@ -3,20 +3,20 @@ import PropTypes from 'prop-types';
 import { requiredRent } from './calculation';
 import { formatEuro, roundToThousand } from './format';
 
-const HEIGHT = 360;
 const MARGIN = { top: 26, right: 16, bottom: 44, left: 58 };
 const SEGMENTS = 40;
 const TICK_STEPS = [250, 500, 1000, 2000, 2500, 5000, 10000];
 
 const BreakEvenChart = ({ values }) => {
-  const svgRef = useRef(null);
-  const [width, setWidth] = useState(600);
+  const containerRef = useRef(null);
+  const [{ width, height }, setSize] = useState({ width: 600, height: 300 });
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width > 0) setWidth(entry.contentRect.width);
+      const { width, height } = entry.contentRect;
+      if (width > 0 && height > 0) setSize({ width, height });
     });
-    observer.observe(svgRef.current);
+    observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, []);
 
@@ -33,7 +33,7 @@ const BreakEvenChart = ({ values }) => {
   const priceTicks = Array.from({ length: 5 }, (_, i) => minPrice + ((maxPrice - minPrice) * i) / 4);
 
   const right = width - MARGIN.right;
-  const bottom = HEIGHT - MARGIN.bottom;
+  const bottom = height - MARGIN.bottom;
   const x = (price) => MARGIN.left + ((price - minPrice) / (maxPrice - minPrice)) * (right - MARGIN.left);
   const y = (rent) => bottom - (rent / maxRent) * (bottom - MARGIN.top);
   const line = points.map((point) => `${x(point.price)} ${y(point.rent)}`).join('L');
@@ -44,29 +44,31 @@ const BreakEvenChart = ({ values }) => {
     `Dein Haus liegt bei ${formatEuro(values.price)} und ${formatEuro(values.rent)} Miete.`;
 
   return (
-    <svg ref={svgRef} className="calculator-chart" height={HEIGHT} role="img" aria-label={description}>
-      <text x={8} y={14}>Kaltmiete in €</text>
-      <text x={right} y={HEIGHT - 4} textAnchor="end">Kaufpreis in Tsd. €</text>
-      <path className="calculator-chart-area" d={`M${line}L${right} ${MARGIN.top}L${MARGIN.left} ${MARGIN.top}Z`} />
-      {rentTicks.map((rent) => (
-        <g key={rent}>
-          <path className="calculator-chart-grid" d={`M${MARGIN.left} ${y(rent)}H${right}`} />
-          <text x={MARGIN.left - 8} y={y(rent) + 4} textAnchor="end">{rent.toLocaleString('de-DE')}</text>
-        </g>
-      ))}
-      {priceTicks.map((price, i) => (
-        <text key={price} x={x(price)} y={bottom + 20} textAnchor={i === 4 ? 'end' : 'middle'}>
-          {Math.round(price / 1000).toLocaleString('de-DE')}
+    <div ref={containerRef} className="calculator-chart">
+      <svg role="img" aria-label={description}>
+        <text x={8} y={14}>Kaltmiete in €</text>
+        <text x={right} y={height - 4} textAnchor="end">Kaufpreis in Tsd. €</text>
+        <path className="calculator-chart-area" d={`M${line}L${right} ${MARGIN.top}L${MARGIN.left} ${MARGIN.top}Z`} />
+        {rentTicks.map((rent) => (
+          <g key={rent}>
+            <path className="calculator-chart-grid" d={`M${MARGIN.left} ${y(rent)}H${right}`} />
+            <text x={MARGIN.left - 8} y={y(rent) + 4} textAnchor="end">{rent.toLocaleString('de-DE')}</text>
+          </g>
+        ))}
+        {priceTicks.map((price, i) => (
+          <text key={price} x={x(price)} y={bottom + 20} textAnchor={i === 4 ? 'end' : 'middle'}>
+            {Math.round(price / 1000).toLocaleString('de-DE')}
+          </text>
+        ))}
+        <path className="calculator-chart-line" d={`M${line}`} />
+        <text x={MARGIN.left + 12} y={MARGIN.top + 22}>Lohnt sich</text>
+        <text x={right - 8} y={bottom - 12} textAnchor="end">Lohnt sich nicht</text>
+        <circle className="calculator-chart-dot" cx={x(values.price)} cy={y(values.rent)} r={8} />
+        <text className="calculator-chart-marker" x={x(values.price)} y={y(values.rent) - 16} textAnchor="middle">
+          Dein Haus
         </text>
-      ))}
-      <path className="calculator-chart-line" d={`M${line}`} />
-      <text x={MARGIN.left + 12} y={MARGIN.top + 22}>Lohnt sich</text>
-      <text x={right - 8} y={bottom - 12} textAnchor="end">Lohnt sich nicht</text>
-      <circle className="calculator-chart-dot" cx={x(values.price)} cy={y(values.rent)} r={8} />
-      <text className="calculator-chart-marker" x={x(values.price)} y={y(values.rent) - 16} textAnchor="middle">
-        Dein Haus
-      </text>
-    </svg>
+      </svg>
+    </div>
   );
 };
 
