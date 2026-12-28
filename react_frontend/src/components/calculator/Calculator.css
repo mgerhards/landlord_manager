@@ -1,0 +1,191 @@
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.calculator .card-body {
+  padding: 0.75rem 1rem;
+}
+
+/* AdminLTE's clearfix would otherwise add an empty grid row. */
+.calculator .card-body::after {
+  display: none;
+}
+
+.calculator .calculator-verdict {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.calculator-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.5rem 1rem;
+}
+
+.calculator-summary-profit {
+  grid-column: 1 / -1;
+}
+
+.calculator-profit {
+  display: block;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.calculator-profit,
+.calculator dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator-columns {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.calculator-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.125rem;
+}
+
+.calculator-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.5rem;
+  align-items: center;
+  column-gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.calculator-field .form-range {
+  grid-column: 1 / -1;
+}
+
+.calculator-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  column-gap: 1.5rem;
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.calculator-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.25rem;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.calculator-breakdown dt {
+  font-weight: 400;
+}
+
+.calculator-breakdown dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.calculator-note {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.calculator-chart {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+}
+
+/* Taken out of the flow, so the drawing never dictates the height of its container. */
+.calculator-chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.calculator-chart text {
+  font-size: 13px;
+  fill: var(--bs-secondary-color);
+}
+
+.calculator-chart-area {
+  fill: var(--bs-success-bg-subtle);
+}
+
+.calculator-chart-grid {
+  stroke: var(--bs-border-color);
+}
+
+.calculator-chart-line {
+  fill: none;
+  stroke: var(--bs-success);
+  stroke-width: 3;
+}
+
+.calculator-chart-dot {
+  fill: #d9480f;
+  stroke: var(--bs-body-bg);
+  stroke-width: 2;
+}
+
+.calculator-chart .calculator-chart-marker {
+  fill: var(--bs-body-color);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bs-success-bg-subtle);
+  stroke-width: 4px;
+}
+
+@media (min-width: 992px) {
+  /* Fills the window next to the sidebar, below the 57px app header. */
+  .calculator {
+    min-height: calc(100vh - 57px);
+  }
+
+  .calculator-summary {
+    grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+  }
+
+  .calculator-summary-profit {
+    grid-column: auto;
+  }
+
+  .calculator-columns {
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calculator-chart {
+    min-height: 180px;
+  }
+}
+
+/* Narrow desktop columns keep the slider below the input, so it has to be flatter. */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .calculator-field .form-range {
+    height: 1rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .calculator-columns {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .calculator-field {
+    grid-template-columns: 11.75rem minmax(0, 1fr) 6.75rem;
+  }
+
+  .calculator-field .form-range {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

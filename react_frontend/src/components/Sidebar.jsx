@@ -47,6 +47,14 @@ const Sidebar = () => {
                             </p>
                           </Link>
                         </li>
+                        <li className="nav-item">
+                        <Link to="/calculator" className="nav-link">
+                            <i className="nav-icon bi bi-calculator-fill"></i>
+                            <p>
+                              Grenzrechner
+                            </p>
+                          </Link>
+                        </li>
                       </ul>
               </nav>
             </div>

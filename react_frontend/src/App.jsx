@@ -13,6 +13,7 @@ import TicketsOverview from './components/tickets/Overview.jsx';
 import TicketCreate from './components/tickets/TicketCreate.jsx';
 import RealEstateDetails from './components/RealEstate/Details.jsx';
 import CompaniesDetails from './components/companies/Details.jsx';
+import Calculator from './components/calculator/Calculator.jsx';
 import Home from './components/Home.jsx';
 import Login from './Login.jsx';
 import { isAuthenticated, verifyToken, logout, apiCall } from './config/auth.js';
@@ -23,7 +24,7 @@ const App = () => {
   
   useEffect(() => {
     // Initialize AdminLTE components if necessary
-    import('admin-lte');
+    import('admin-lte').catch((error) => console.error('Failed to load AdminLTE:', error));
   }, []);
 
   const [token, setToken] = useState(localStorage.getItem('token'));
@@ -53,7 +54,7 @@ const App = () => {
       setIsCheckingAuth(false);
     };
 
-    checkAuthentication();
+    checkAuthentication().catch((error) => console.error('Auth check failed:', error));
   }, []);
 
   const loadRealEstateObject = useCallback(async (id) => {
@@ -158,6 +159,8 @@ const App = () => {
             
             <Route path="/tickets" element={<TicketsOverview />} />
             <Route path="/tickets/create" element={<TicketCreate />} />
+            
+            <Route path="/calculator" element={<Calculator />} />
           </Routes>
         </div>
       </div>
